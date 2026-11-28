@@ -1,19 +1,19 @@
 
 cc_cfg <- list(
-  mode = "analyze",                 # "analyze" または "plots_only"
-  input_rds = "",                    # 分かっていれば転記済みRDSのフルパス
+  mode = "analyze",                
+  input_rds = "",                   
   input_dir = "/path/to/input_directory/",
   sample_name = "{Sample_id}",
   input_pattern = "^{Sample_id}_lung_xenium.*_fibro_annotated_.*\\.rds$",
   output_dir = path.expand("~/Documents/Xenium_CellChat_Output"),
-  analyzed_rds = "",                 # plots_onlyの場合のCellChat RDS
+  analyzed_rds = "",             
   assay = "Xenium",
-  base_group_column = "seurat_clusters", # 元cell type列があればその列名に変更できる
+  base_group_column = "seurat_clusters", 
   base_prefix = "Original_C",
   fibro_cluster_column = "fibro_subcluster_final",
   fibro_annotation_column = "fibro_annotation_final",
   fibro_matched_column = "fibro_annotation_matched",
-  fov = "",                          # FOVが1つなら自動。複数なら明示
+  fov = "",                        
   centroid_boundary = "centroids",
   coordinate_ratio = 1,
   tol_um = 5,
@@ -29,7 +29,7 @@ cc_cfg <- list(
   seed = 1234L,
   p_threshold = 0.05,
   db_categories = c("Secreted Signaling", "ECM-Receptor", "Cell-Cell Contact"),
-  pathways_to_plot = NULL,           # NULL=検出された全経路。例 c("TGFb","ncWNT")
+  pathways_to_plot = NULL,          
   plot_spatial = TRUE,
   spatial_rasterize = TRUE,
   plot_chord = TRUE,
