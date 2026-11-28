@@ -5,7 +5,7 @@ options(future.globals.maxSize = 150 * 1024^3)
 library(glmGamPoi) 
 plan("sequential") 
 
-setwd("/path/to/results/Sample_ID/")
+setwd("/path/to/results/{Sample_ID}/")
 
 library(Seurat) 
 library(patchwork)
@@ -15,7 +15,7 @@ library(tidyverse)
 set.seed(1234)
 
 # Tumor sample
-DIR = "/path/to/XeniumAnalyzer/output_directory/Tumor"
+DIR = "/path/to/{Sample_ID}_directory/Tumor"
 
 # Load output of Xenium Analayzer
 assay <- 'Xenium'
@@ -61,7 +61,7 @@ dev.off()
 
 
 #IP sample
-DIR = "/path/to/XeniumAnalyzer/output_directory/IP"
+DIR = "/path/to/{Sample_ID}_directory/IP"
 
 # Load output of Xenium Analayzer
 assay <- 'Xenium'
@@ -100,8 +100,7 @@ rm(xenium.obj)
 
 lung_ip <- subset(lung_ip, subset = nCount_Xenium > 0)
 
-
-# サンプルごとにSCTransform（merge前）
+#normalization
 lung <- SCTransform(lung, assay = "Xenium", verbose = FALSE)
 lung_ip <- SCTransform(lung_ip, assay = "Xenium", verbose = FALSE)
 
@@ -169,8 +168,8 @@ saveRDS(corrected.data[["lung_{Sample_ID}IP"]], file = "lung_merge_{Sample_ID}IP
 #save cluster
 write.csv(merged_obj@active.ident, file = paste("all_merge_seurat_visium.txt",sep=""))
 
-filtered_data_lung_IST_ST_6T <- subset(merged_obj, orig.ident == "lung_{Sample_ID}T")
-write.table( filtered_data_lung_IST_ST6_T@meta.data,"./lung_{Sample_ID}T_seurat_clusters.txt", sep = "\t")
+filtered_data_lung_{Sample_ID}T <- subset(merged_obj, orig.ident == "lung_{Sample_ID}T")
+write.table( filtered_data_{Sample_ID}T@meta.data,"./lung_{Sample_ID}T_seurat_clusters.txt", sep = "\t")
 
-filtered_data_lung_IST_ST_6IP <- subset(merged_obj, orig.ident == "{Sample_ID}IP")
-write.table( filtered_data_lung_IST_ST_6IP@meta.data,"./lung_{Sample_ID}IP_seurat_clusters.txt", sep = "\t")
+filtered_data_lung_{Sample_ID}IP <- subset(merged_obj, orig.ident == "{Sample_ID}IP")
+write.table( filtered_data_{Sample_ID}IP@meta.data,"./lung_{Sample_ID}IP_seurat_clusters.txt", sep = "\t")
