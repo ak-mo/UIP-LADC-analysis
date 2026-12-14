@@ -4,9 +4,9 @@ XENIUM_AUTORUN <- getOption("xenium.autorun", TRUE)
 XENIUM_RESUME_FROM <- getOption("xenium.resume_from", NULL)
 
 xenium_config <- function() {
-  root <- path.expand("~/Desktop/xenium5k_new/fibroblast_8sample_integration")
+  root <- path.expand("/path/to/root_directory/")
   list(
-    rds_dir = "/Volumes/G-DRIVE/Spatial transcriptomics/Xenium5k_new/rds_file_post_merged/",
+    rds_dir = "/path/to/input_directory/",
     output_root = root,
     sample_ids = c(
       "IST_ST_1T_IP", "IST_ST_2T_IP", "IST_ST_5T_IP", "IST_ST_6T_IP",
