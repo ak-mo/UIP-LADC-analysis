@@ -7,14 +7,12 @@ library(harmony)
 library(RColorBrewer)
 set.seed(1234)
 
-setwd("/Volumes/My Passport for Mac/Spatial transcriptomics/Visium_new/all_merge_harmony_paper_4cases_070206/")
-
 
 lung_TMDU_010 <- Load10X_Spatial(data.dir = "/Volumes/My Passport for Mac/Xenium_Visium/VisiumCytassist/Spaceranger/TMDU_010/")
 
-lung_TMDU_004 <- Load10X_Spatial(data.dir = "/Volumes/My Passport for Mac/Xenium_Visium/VisiumCytassist/Spaceranger/TMDU_004T_all/")
+lung_TMDU_004 <- Load10X_Spatial(data.dir = "/Volumes/My Passport for Mac/Xenium_Visium/VisiumCytassist/Spaceranger/TMDU_004T/")
 
-lung_TMDU_008 <- Load10X_Spatial(data.dir = "/Volumes/My Passport for Mac/Xenium_Visium/VisiumCytassist/Spaceranger/TMDU_008T_all/")
+lung_TMDU_008 <- Load10X_Spatial(data.dir = "/Volumes/My Passport for Mac/Xenium_Visium/VisiumCytassist/Spaceranger/TMDU_008T/")
 
 lung_TMDU_MS_009 <- Load10X_Spatial(data.dir = "/Volumes/My Passport for Mac/Xenium_Visium/VisiumCytassist/Spaceranger/TMDU_MS_009/")
 
